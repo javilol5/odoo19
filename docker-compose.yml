@@ -14,7 +14,7 @@ services:
       retries: 5
     restart: unless-stopped
   odoo:
-    image: odoo:${ODOO_TAG}
+    image: odoo:19
     depends_on:
       db:
         condition: service_healthy
@@ -23,11 +23,11 @@ services:
       USER: ${POSTGRES_USER}
       PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "${ODOO_PORT}:8069"
+      - "8069:8069"
     volumes:
       - odoo-data:/var/lib/odoo
       - ./config:/etc/odoo
-      - ./addons:/mnt/extra-addons
+      - ./extra-addons:/mnt/extra-addons
     restart: unless-stopped
   pgadmin:
     image: dpage/pgadmin4
